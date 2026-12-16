@@ -26,12 +26,16 @@ export const getSaves = defineTool({
       size: z
         .number()
         .describe("The size of the save in bytes."),
-      isRunning: z
+      isPrimaryWorld: z
         .boolean()
-        .describe("Whether the save is currently running (not necessarily currently selected one)."),
-      isCurrent: z
+        .describe("Whether the save is the primary world of the running server."),
+      isLoaded: z
         .boolean()
-        .describe("Whether the save is the currently selected one."),
+        .optional()
+        .describe("Whether the save contains a loaded world."),
+      isSelected: z
+        .boolean()
+        .describe("Whether the save is selected for the next server start."),
       defaultGameMode: z
         .enum(Object.values(GameMode) as [string, ...string[]])
         .describe("The default game mode of the save."),
